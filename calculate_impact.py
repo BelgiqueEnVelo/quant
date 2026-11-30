@@ -20,6 +20,7 @@ CEIL = 40000 # ft
 MAX_PAX = 206 # 16J + 190Y
 CRUISE_LD = 20
 WINGSPAN = 35.80 # m
+LOAD_FACTOR = 0.80 # Pax load factor
 
 # # # ENGINE (PRATT & WHITNEY PW1100G) # # #
 # Fuel flow (kg/s)
