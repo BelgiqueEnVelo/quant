@@ -1,3 +1,6 @@
+# Modified from Seb's code
+
+# Housekeeping
 import xarray as xr
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,32 +17,21 @@ def plot_sfc_cs(grid_data,plot_data,label: str = 'Data'):
     cs_lats = grid_data['lat'].values
 
     # Generate a set of axes using a geographical projection
-    f, ax = plt.subplots(1,1,figsize=(8,8),subplot_kw={'projection': ccrs.PlateCarree()})
+    f, ax = plt.subplots(1,1,figsize=(12,6),subplot_kw={'projection': ccrs.PlateCarree()})
 
     # Prepare to store the result of plotting each of the six faces
     im_vec = []
-    clim = [np.inf,-np.inf]
+    vmax = np.nanmax(np.abs(plot_data))
+    clim = [-vmax, vmax]
 
     # Iterate over the six faces
     for i_f in range(6):
         # Plot just the data on this face, using this face's lat/lon data
-        im = ax.pcolormesh(cs_lons[i_f,...],cs_lats[i_f,...],plot_data[i_f,...])
+        im = ax.pcolormesh(cs_lons[i_f,...],cs_lats[i_f,...],plot_data[i_f,...], cmap='RdBu_r',vmin=clim[0],vmax=clim[1],transform=ccrs.PlateCarree())
         im_vec.append(im)
 
-        # If necessary, expand the color bar limits based on what was on this face
-        im_clim = im.get_clim()
-        clim[0] = min(clim[0],im_clim[0])
-        clim[1] = max(clim[1],im_clim[1])
-
-    # Make the color limits symmetrical
-    clim = np.array([-1,1]) * np.max(np.abs(clim))
-
-    # Update the color limits (and colormap) on each of the six faces
-    for im in im_vec:
-        im.set_cmap('RdBu_r')
-        im.set_clim(clim)
-
-    cb = plt.colorbar(im,ax=ax,orientation='horizontal')
+    cax = ax.inset_axes((0.0, -0.12, 1.0, 0.05))  # [left, bottom, width, height] relative to map
+    cb = plt.colorbar(im, cax=cax, orientation='horizontal')
     cb.set_label(label)
     ax.coastlines()
     return f, ax, im_vec, cb

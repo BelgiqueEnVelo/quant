@@ -21,6 +21,7 @@ import pycontrails
 import matplotlib.colors as mcolors
 
 import calculate_impact as info
+from plot_sfc_cs import plot_sfc_cs
 import T1_mission as t1
 import T2_mission as t2
 
@@ -64,10 +65,8 @@ o3_change = scale * (t2.total_o3("GC_Output/atlantic_data_v2.npz") - t2.total_o3
 print(f"Change in total annual O3 = {o3_change/1e9} Tg <-----")
 
 
-# continue
 
-
-# # # Plot fuel burn # # #
+# # # Plot fuel burn (kg/m^2) # # #
 # Discretise points
 points = t2.calc_waypoints(info.ORIGIN, info.DESTINATION, 500)
 fuel_distr = np.full(len(points), annual_fuel_burn / len(points))
@@ -76,7 +75,7 @@ fuel_distr = np.full(len(points), annual_fuel_burn / len(points))
 lon_edges = np.arange(-180,181,1)
 lat_edges = np.arange(-90,91,1)
 
-# Where do discretisation points fall into?
+# Bin discretisation points
 fuel_grid, _, _ = np.histogram2d(points[:, 0], points[:, 1], bins=[lat_edges, lon_edges], weights=fuel_distr)
 
 # Calculate grid cell areas
@@ -109,8 +108,30 @@ cbar = plt.colorbar(mesh, ax=ax, orientation="vertical", pad=0.03, shrink=0.8)
 cbar.set_label("Annual Fuel Burn per Area (kg / km²)", fontsize=10)
 plt.title("Route Annual Fuel Burn Density (1° × 1° Grid)", fontsize=12, pad=12)
 plt.tight_layout()
-plt.show()
+fig.savefig("fuel_burn_density.png", dpi=300, bbox_inches="tight")
 
 # # Check if you get the same fuel back
 # print(f"Fuel plot sanity check: total fuel = {np.sum(fuel_per_area * area_grid_km2)}")
 # print(f"Fuel plot sanity check: area of earth = {np.sum(area_grid_km2)} km^2")
+
+
+
+# # # Plot change in surface O3 mixing ratio (pptv) # # #
+sfc_o3_change = scale * (t2.sfc_o3("GC_Output/atlantic_data_v2.npz") - t2.sfc_o3("GC_Output/base_data_v2.npz"))
+f, _, _, _ = plot_sfc_cs(xr.open_dataset('GC_Output/c48_grid.nc4'), sfc_o3_change * 1e12, "Change in surface O3 mixing ratio [pptv]")  # Convert mol/mol to pptv
+f.savefig('sfc_o3_change.png',dpi=300,bbox_inches='tight')
+
+
+
+# # # Plot change in surface PM2.5 concentrations (ng/m^3) # # #
+sfc_pm_change = scale * (t2.sfc_pm("GC_Output/atlantic_data_v2.npz") - t2.sfc_pm("GC_Output/base_data_v2.npz"))
+f, _, _, _ = plot_sfc_cs(xr.open_dataset('GC_Output/c48_grid.nc4'), sfc_pm_change * 1e3, "Change in surface PM2.5 concentrations [ng/m^3]")  # Convert microgram to nanogram
+f.savefig('sfc_pm_change.png',dpi=300,bbox_inches='tight')
+
+
+
+# Population-weighted exposure to O3 and PM2.5
+pop_o3_change = t2.calc_exposure(sfc_o3_change, "GC_Output/Population_2015_c48.nc")
+print(f"Change in pop-weight O3 exposure = {pop_o3_change} mol/mol")
+pop_pm_change = t2.calc_exposure(sfc_pm_change, "GC_Output/Population_2015_c48.nc")
+print(f"Change in pop-weight PM2.5 exposure = {pop_pm_change} µg/m^3")
