@@ -45,17 +45,22 @@ annual_fuel_burn = total_fuel_burn * 2 * 365
 print(f"Annual fuel burn = {annual_fuel_burn} kg <-----")
 
 # Cruise emissions
+EI_CO2 = 3.16 # Jet A-1 (kg/kg)
+cruise_CO2 = cruise_fuel_burn * EI_CO2
+print(f"Cruise CO2 = {cruise_CO2} kg")
+annual_cruise_CO2 = cruise_CO2 * 2 * 365.25
+print(f"Annual cruise CO2 = {annual_cruise_CO2} kg <-----")
 cruise_NOx = cruise_fuel_burn * t1.NOx_EI(info.EI_NOX, info.FUEL_FLOW, info.M_CRUISE, T, p, cruise_fuel_burn / flight_time)
 print(f"Cruise NOx = {cruise_NOx} kg")
-annual_cruise_NOx = cruise_NOx * 2 * 365
+annual_cruise_NOx = cruise_NOx * 2 * 365.25
 print(f"Annual cruise NOx = {annual_cruise_NOx} kg <-----")
 cruise_EI_nvPM_mass, cruise_EI_nvPM_num = t1.nvPM_EI(info.EI_NVPM_MASS, info.EI_NVPM_NUM, info.FUEL_FLOW, info.M_CRUISE, T, p, cruise_fuel_burn / flight_time)
 cruise_nvPM_mass = cruise_fuel_burn * cruise_EI_nvPM_mass
 cruise_nvPM_num = cruise_fuel_burn * cruise_EI_nvPM_num
 print(f"Cruise nvPM = {cruise_nvPM_mass} kg")
 print(f"Cruise nvPM = {cruise_nvPM_num} particles")
-annual_cruise_nvPM_mass = cruise_nvPM_mass * 2 * 365
-annual_cruise_nvPM_num = cruise_nvPM_num * 2 * 365
+annual_cruise_nvPM_mass = cruise_nvPM_mass * 2 * 365.25
+annual_cruise_nvPM_num = cruise_nvPM_num * 2 * 365.25
 print(f"Annual cruise nvPM = {annual_cruise_nvPM_mass} kg <-----")
 print(f"Annual cruise nvPM = {annual_cruise_nvPM_num} particles <-----")
 
@@ -63,6 +68,10 @@ print(f"Annual cruise nvPM = {annual_cruise_nvPM_num} particles <-----")
 scale = annual_cruise_NOx / 28.1e6  # Use to scale impact (kg / kg)
 o3_change = scale * (t2.total_o3("GC_Output/atlantic_data_v2.npz") - t2.total_o3("GC_Output/base_data_v2.npz"))
 print(f"Change in total annual O3 = {o3_change/1e9} Tg <-----")
+
+# Climate impact due to NOx (Table 5, Lee et al. 2020 https://www.sciencedirect.com/science/article/pii/S1352231020305689)
+annual_NOx_eq = annual_cruise_NOx * 14/46 * 114 # Convert from our NO2 basis to paper's N basis
+print(f"NOx in CO2 mass equivalent = {annual_NOx_eq/1000} tCO2 eq <-----")
 
 
 
