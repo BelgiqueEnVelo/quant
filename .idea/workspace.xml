@@ -4,12 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="finished tutorial 2">
-      <change afterPath="$PROJECT_DIR$/T3_mission.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sfc_pm_change.png" afterDir="false" />
+    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="co2 and nox tCO2 eq">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/T3_mission.py" beforeDir="false" afterPath="$PROJECT_DIR$/T3_mission.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fuel_burn_density.png" beforeDir="false" afterPath="$PROJECT_DIR$/fuel_burn_density.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/sfc_o3_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/sfc_o3_change.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sfc_pm_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/sfc_pm_change.png" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,20 +50,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Python.T3_mission.executor": "Run",
-    "Python.TEST_sfc_o3_map.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.plot_sfc_cs.executor": "Run",
-    "Python.sandbox.executor": "Run",
-    "Python.test.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Python.T3_mission.executor&quot;: &quot;Run&quot;,
+    &quot;Python.TEST_sfc_o3_map.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.plot_sfc_cs.executor&quot;: &quot;Run&quot;,
+    &quot;Python.sandbox.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <module name="quant" />
@@ -70,8 +71,8 @@
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <envs>
-        <env name="PATH" value="D:\Users\micha\miniconda3\envs\qaei\Library\bin" />
         <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="PATH" value="D:\Users\micha\miniconda3\envs\qaei\Library\bin" />
       </envs>
       <option name="SDK_HOME" value="" />
       <option name="SDK_NAME" value="Python 3.12" />
@@ -169,7 +170,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796138877353</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="co2 and nox tCO2 eq">
+      <option name="closed" value="true" />
+      <created>1796218170126</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796218170126</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -181,6 +190,7 @@
     <MESSAGE value="completed first task, CALCULATIONS PER FLIGHT (not per year, just sanity checking for the moment)" />
     <MESSAGE value="ozone calculation and fuel burn map" />
     <MESSAGE value="finished tutorial 2" />
-    <option name="LAST_COMMIT_MESSAGE" value="finished tutorial 2" />
+    <MESSAGE value="co2 and nox tCO2 eq" />
+    <option name="LAST_COMMIT_MESSAGE" value="co2 and nox tCO2 eq" />
   </component>
 </project>

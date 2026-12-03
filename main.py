@@ -20,10 +20,12 @@ import cartopy.feature as cfeature
 import pycontrails
 import matplotlib.colors as mcolors
 
+import T3_mission
 import calculate_impact as info
 from plot_sfc_cs import plot_sfc_cs
 import T1_mission as t1
 import T2_mission as t2
+import T3_mission as t3
 
 
 # Assume flight conditions
@@ -37,11 +39,11 @@ print(f"Flight distance = {dist/1000} km")
 print(F"Flight time = {flight_time/60/60} hr")
 OEW = info.MTOW - info.MAX_PAX*100 - info.MAX_FUEL
 print(f"OEW/MTOW = {OEW/info.MTOW*100}%") # Check if OEW/MTOW around 50% for valid assumption (Raymer, Aircraft Design: A Conceptual Approach (nod to Year 3 AVD!))
-cruise_fuel_burn = t1.cruise_fuel(info.CRUISE_LD, dist, OEW + info.LOAD_FACTOR*info.MAX_PAX) # Load factor approx 85% from lectures (https://www.icao.int/about-icao/AnnualReport2024/world-air-transport-2024)
+cruise_fuel_burn = t1.cruise_fuel(info.CRUISE_LD, dist, OEW + info.LOAD_FACTOR*info.MAX_PAX*100) # Load factor approx 85% from lectures (https://www.icao.int/about-icao/AnnualReport2024/world-air-transport-2024)
 lto_fuel_burn, _ = t1.calc_LTO(info.EI_NOX, info.FUEL_FLOW)
 total_fuel_burn = cruise_fuel_burn + lto_fuel_burn
 print(f"Total fuel burn = {total_fuel_burn} kg")
-annual_fuel_burn = total_fuel_burn * 2 * 365
+annual_fuel_burn = total_fuel_burn * 2 * 365.25
 print(f"Annual fuel burn = {annual_fuel_burn} kg <-----")
 
 # Cruise emissions
@@ -144,3 +146,20 @@ pop_o3_change = t2.calc_exposure(sfc_o3_change, "GC_Output/Population_2015_c48.n
 print(f"Change in pop-weight O3 exposure = {pop_o3_change} mol/mol")
 pop_pm_change = t2.calc_exposure(sfc_pm_change, "GC_Output/Population_2015_c48.nc")
 print(f"Change in pop-weight PM2.5 exposure = {pop_pm_change} µg/m^3")
+
+
+
+# Contrail warming and cooling
+ef = t3.contrail("ATLANTIC")
+cooling = np.sum(ef < 0)
+warming = np.sum(ef > 0)
+neutral = np.sum(ef == 0)
+print(f"Percentage flights with net COOLING contrail = {cooling/(cooling+warming+neutral)*100}% <-----")
+print(f"Percentage flights with net WARMING contrail = {warming/(cooling+warming+neutral)*100}% <-----")
+
+# Contrail climate impact
+ef_total = np.sum(ef) * 2
+rf = ef_total / 4 / np.pi / (r_E*1000)**2 / (365.25*24*60*60) # Integrated RF: W/m^2
+erf = rf * 0.42 # Lee et al. (2021), contrail cirrus ERF/RF
+annual_contrail_eq = erf / (57.4e-3 / 652e9)
+print(f"Contrails CO2 mass equivalent = {annual_contrail_eq/1000} tCO2 eq <-----")
