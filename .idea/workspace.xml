@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="co2 and nox tCO2 eq">
+    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="contrails + fixed passenger mass (multiply by 100 kg/pax)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/T3_mission.py" beforeDir="false" afterPath="$PROJECT_DIR$/T3_mission.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fuel_burn_density.png" beforeDir="false" afterPath="$PROJECT_DIR$/fuel_burn_density.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sfc_o3_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/sfc_o3_change.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sfc_pm_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/sfc_pm_change.png" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -178,7 +174,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796218170126</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="contrails + fixed passenger mass (multiply by 100 kg/pax)">
+      <option name="closed" value="true" />
+      <created>1796326376774</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796326376774</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -191,6 +195,7 @@
     <MESSAGE value="ozone calculation and fuel burn map" />
     <MESSAGE value="finished tutorial 2" />
     <MESSAGE value="co2 and nox tCO2 eq" />
-    <option name="LAST_COMMIT_MESSAGE" value="co2 and nox tCO2 eq" />
+    <MESSAGE value="contrails + fixed passenger mass (multiply by 100 kg/pax)" />
+    <option name="LAST_COMMIT_MESSAGE" value="contrails + fixed passenger mass (multiply by 100 kg/pax)" />
   </component>
 </project>

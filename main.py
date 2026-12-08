@@ -158,8 +158,6 @@ print(f"Percentage flights with net COOLING contrail = {cooling/(cooling+warming
 print(f"Percentage flights with net WARMING contrail = {warming/(cooling+warming+neutral)*100}% <-----")
 
 # Contrail climate impact
-ef_total = np.sum(ef) * 2
-rf = ef_total / 4 / np.pi / (r_E*1000)**2 / (365.25*24*60*60) # Integrated RF: W/m^2
-erf = rf * 0.42 # Lee et al. (2021), contrail cirrus ERF/RF
-annual_contrail_eq = erf / (57.4e-3 / 652e9)
+eef_total = np.sum(ef) * 2 * 0.42
+annual_contrail_eq = eef_total / (8.8e-14 * 4 * np.pi * (r_E*1000)**2 * 365*24*60*60) # Teoh et al. (2020)
 print(f"Contrails CO2 mass equivalent = {annual_contrail_eq/1000} tCO2 eq <-----")
