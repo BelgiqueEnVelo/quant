@@ -20,12 +20,11 @@ import cartopy.feature as cfeature
 import pycontrails
 import matplotlib.colors as mcolors
 
-import T3_mission
 import calculate_impact as info
 from plot_sfc_cs import plot_sfc_cs
 import T1_mission as t1
-import T2_mission as t2
-import T3_mission as t3
+import T2_atmos as t2
+import T3_contrails as t3
 
 
 # Assume flight conditions
