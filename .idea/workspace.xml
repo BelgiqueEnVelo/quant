@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="contrails + fixed passenger mass (multiply by 100 kg/pax)">
+    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="change tutorial names">
+      <change afterPath="$PROJECT_DIR$/T1_advanced.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/T4_impact.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/T1_mission.py" beforeDir="false" afterPath="$PROJECT_DIR$/T1_mission.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/calculate_impact.py" beforeDir="false" afterPath="$PROJECT_DIR$/calculate_impact.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -46,20 +50,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;Python.T3_mission.executor&quot;: &quot;Run&quot;,
-    &quot;Python.TEST_sfc_o3_map.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.plot_sfc_cs.executor&quot;: &quot;Run&quot;,
-    &quot;Python.sandbox.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Python.T3_mission.executor": "Run",
+    "Python.T4_impact.executor": "Run",
+    "Python.TEST_sfc_o3_map.executor": "Run",
+    "Python.calculate_impact.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.plot_sfc_cs.executor": "Run",
+    "Python.sandbox.executor": "Run",
+    "Python.test.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <module name="quant" />
@@ -85,6 +91,35 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="quant" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="PATH" value="D:\Users\micha\miniconda3\envs\qaei\Library\bin" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.12" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -182,7 +217,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796326376774</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="use teoh et al. (2020) for contrail climate impact">
+      <option name="closed" value="true" />
+      <created>1796767584951</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796767584951</updated>
+    </task>
+    <task id="LOCAL-00012" summary="change tutorial names">
+      <option name="closed" value="true" />
+      <created>1796767646061</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796767646061</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -196,6 +247,8 @@
     <MESSAGE value="finished tutorial 2" />
     <MESSAGE value="co2 and nox tCO2 eq" />
     <MESSAGE value="contrails + fixed passenger mass (multiply by 100 kg/pax)" />
-    <option name="LAST_COMMIT_MESSAGE" value="contrails + fixed passenger mass (multiply by 100 kg/pax)" />
+    <MESSAGE value="use teoh et al. (2020) for contrail climate impact" />
+    <MESSAGE value="change tutorial names" />
+    <option name="LAST_COMMIT_MESSAGE" value="change tutorial names" />
   </component>
 </project>

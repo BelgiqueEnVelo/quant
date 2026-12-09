@@ -13,7 +13,7 @@ import pycontrails
 
 
 # Installation correction factors (https://www.fzt.haw-hamburg.de/pers/Scholz/arbeiten/HAW-TextCaers.pdf)
-INST = np.array([1.010,1.020,1.013,1.010])
+INST = np.array([1.010,1.013,1.020,1.100])
 
 
 # Returns full LTO cycle fuel burn (kg) and emissions for the given species (assume TO/CO/App/Taxi)

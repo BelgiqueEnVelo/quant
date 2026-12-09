@@ -25,6 +25,7 @@ from plot_sfc_cs import plot_sfc_cs
 import T1_mission as t1
 import T2_atmos as t2
 import T3_contrails as t3
+import T4_impact as t4
 
 
 # Assume flight conditions
@@ -146,8 +147,6 @@ print(f"Change in pop-weight O3 exposure = {pop_o3_change} mol/mol")
 pop_pm_change = t2.calc_exposure(sfc_pm_change, "GC_Output/Population_2015_c48.nc")
 print(f"Change in pop-weight PM2.5 exposure = {pop_pm_change} µg/m^3")
 
-
-
 # Contrail warming and cooling
 ef = t3.contrail("ATLANTIC")
 cooling = np.sum(ef < 0)
@@ -160,3 +159,17 @@ print(f"Percentage flights with net WARMING contrail = {warming/(cooling+warming
 eef_total = np.sum(ef) * 2 * 0.42
 annual_contrail_eq = eef_total / (8.8e-14 * 4 * np.pi * (r_E*1000)**2 * 365*24*60*60) # Teoh et al. (2020)
 print(f"Contrails CO2 mass equivalent = {annual_contrail_eq/1000} tCO2 eq <-----")
+
+# Mortality changes
+pm25_morts = t4.pm25_to_morts(pop_pm_change)
+o3_morts = t4.o3_to_morts(pop_o3_change)
+print(f"Change in mortalities due to PM2.5 change = {pm25_morts} <-----")
+print(f"Change in mortalities due to O3 change = {o3_morts} <-----")
+
+# Valuation
+VSL_US_2026 = t4.calc_us_vsl(71909,134.020) # Current
+val_air_quality = VSL_US_2026 * (pm25_morts + o3_morts)
+print(f"Cost of air quality change = {val_air_quality} USD <-----")
+scc = 240 # US EPA 2023 for USD2020, adjusted to USD2026, USD per tonne CO2
+val_climate = scc * (annual_cruise_CO2 + annual_cruise_NOx + annual_contrail_eq) / 1000
+print(f"Cost of climate change = {val_climate} USD <-----")
