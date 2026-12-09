@@ -19,7 +19,7 @@ import pycontrails
 
 
 # MEEM, Ahrens et al. (2022)
-def meem(ei_vec, ei_vec_sl, ei_max, M, T, p, ff, type):
+def meem(ei_vec, ei_vec_sl, ei_max, M, T, p, type):
     # Constants and EEDB data for A321neo P&W
     gamma = 1.4 # Heat capacity ratio
     T_std = 288.15 # K
@@ -48,11 +48,11 @@ def meem(ei_vec, ei_vec_sl, ei_max, M, T, p, ff, type):
     if type == "mass":
         # Use 57.5% thrust for max EI
         Fr_vec = np.array([7,30,57.5,85,100])/100
-        ei_vec_sl.insert(ei_vec_sl, 2, ei_max*np.interp(0.575,Fr_vec_LTO,ei_vec_sl[::-1]/ei_vec[::-1]))
+        ei_vec_sl = np.insert(ei_vec_sl, 2, ei_max*np.interp(0.575,Fr_vec_LTO,ei_vec_sl[::-1]/ei_vec[::-1]))
     elif type == "num":
         # Use 92.5% thrust for max EI
         Fr_vec = np.array([7,30,85,92.5,100])/100
-        ei_vec_sl.insert(ei_vec_sl, 1, ei_max*np.interp(0.925,Fr_vec_LTO,ei_vec_sl[::-1]/ei_vec[::-1]))
+        ei_vec_sl = np.insert(ei_vec_sl, 1, ei_max*np.interp(0.925,Fr_vec_LTO,ei_vec_sl[::-1]/ei_vec[::-1]))
     ei_GR = np.interp(Fr_GR, Fr_vec, ei_vec_sl[::-1])
 
     # Step 4: Ground to Flight Transposition
@@ -62,7 +62,7 @@ def meem(ei_vec, ei_vec_sl, ei_max, M, T, p, ff, type):
 
 
 # MEEM2, Ahrens et al. (2025)
-def meem2(ei_vec, ei_vec_sl, ei_max, fuel_flow_vec, M, T, p, ff):
+def meem2(ei_vec, ei_vec_sl, ei_max, fuel_flow_vec, M, T, p, ff, type):
     # Constants
     inst = np.array([1.010,1.013,1.020,1.100])
     T_GR = 288.15 # K
@@ -78,12 +78,19 @@ def meem2(ei_vec, ei_vec_sl, ei_max, fuel_flow_vec, M, T, p, ff):
     delta = p/p_GR
 
     # Convert fuel flow to ground ref
-    ff_gr_vec = ff_vec / delta * theta**3.8 * np.exp(0.2 * M**2)
+    ff_gr = ff / delta * theta**3.8 * np.exp(0.2 * M**2)
 
     # Interpolation
-    ff_for_max = (ff_vec[1] + ff_vec[2]) / 2 # MEEM2 suggests average for fuel flow for maximum nvPM emission
-    sl_factor = (sl_factor_arr[1] + sl_factor_arr[2]) / 2 # Same averaging suggestion for system loss correction factor
-    ei_gr = np.interp(ff, np.insert(ff_vec,2,ff_for_max)[::-1], np.insert(ei_vec_sl,2,sl_factor*ei_max)[::-1])
+    if type == "mass":
+        ff_for_max = (ff_vec[1] + ff_vec[2]) / 2 # MEEM2 suggests average for fuel flow for maximum nvPM emission
+        sl_factor = (sl_factor_arr[1] + sl_factor_arr[2]) / 2 # Same averaging suggestion for system loss correction factor\
+        ei_gr = np.interp(ff_gr, np.insert(ff_vec, 2, ff_for_max)[::-1], np.insert(ei_vec_sl, 2, sl_factor * ei_max)[::-1])
+    elif type == "num":
+        ff_for_max = (ff_vec[1] + ff_vec[0]) / 2
+        sl_factor = (sl_factor_arr[1] + sl_factor_arr[0]) / 2
+        ei_gr = np.interp(ff_gr, np.insert(ff_vec, 1, ff_for_max)[::-1], np.insert(ei_vec_sl, 1, sl_factor * ei_max)[::-1])
+
+    # Separate SAF correction is posed. But SAF content given in coursework
 
     # Convert from ground reference to altitude
     ei_alt = ei_gr * (delta**1.02 / theta**3.3)**1.35 * ef**2.5

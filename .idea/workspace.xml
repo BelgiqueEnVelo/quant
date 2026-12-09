@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="change tutorial names">
-      <change afterPath="$PROJECT_DIR$/T1_advanced.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/T4_impact.py" afterDir="false" />
+    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="MEEM + MEEM2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/T1_mission.py" beforeDir="false" afterPath="$PROJECT_DIR$/T1_mission.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/calculate_impact.py" beforeDir="false" afterPath="$PROJECT_DIR$/calculate_impact.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/T1_advanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/T1_advanced.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -233,7 +229,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796767646061</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="MEEM + MEEM2">
+      <option name="closed" value="true" />
+      <created>1796835102719</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796835102719</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -249,6 +253,7 @@
     <MESSAGE value="contrails + fixed passenger mass (multiply by 100 kg/pax)" />
     <MESSAGE value="use teoh et al. (2020) for contrail climate impact" />
     <MESSAGE value="change tutorial names" />
-    <option name="LAST_COMMIT_MESSAGE" value="change tutorial names" />
+    <MESSAGE value="MEEM + MEEM2" />
+    <option name="LAST_COMMIT_MESSAGE" value="MEEM + MEEM2" />
   </component>
 </project>
