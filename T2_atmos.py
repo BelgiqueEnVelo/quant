@@ -14,10 +14,29 @@ import pycontrails
 
 # Return vector of N latitude, longitude pairs of evenly-spaced waypoints
 def calc_waypoints(start, end, N):
-    # Equispace points
-    points = np.linspace(start, end, N)
+    # Convert to radians
+    lat1, lon1 = np.deg2rad(start)
+    lat2, lon2 = np.deg2rad(end)
 
-    return points
+    # Sphere --> Cartesian
+    p1 = np.array([np.cos(lat1) * np.cos(lon1), np.cos(lat1) * np.sin(lon1), np.sin(lat1)])
+    p2 = np.array([np.cos(lat2) * np.cos(lon2), np.cos(lat2) * np.sin(lon2), np.sin(lat2)])
+
+    # Central angle
+    omega = np.arccos(np.clip(np.dot(p1, p2), -1.0, 1.0))
+
+    # Linear interpolation along sphere surface
+    t = np.linspace(0, 1, N)[:, np.newaxis]
+    sin_omega = np.sin(omega)
+
+    # Interpolate between our start and finish
+    pts_3d = (np.sin((1 - t) * omega) / sin_omega) * p1 + (np.sin(t * omega) / sin_omega) * p2
+
+    # Convert back to degrees
+    lats = np.rad2deg(np.arcsin(np.clip(pts_3d[:, 2], -1.0, 1.0)))
+    lons = np.rad2deg(np.arctan2(pts_3d[:, 1], pts_3d[:, 0]))
+
+    return np.column_stack((lats, lons))
 
 
 # Total ozone

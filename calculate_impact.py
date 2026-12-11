@@ -32,12 +32,15 @@ EI_NOX = np.array([28.88,22.01,10.79,5.74]) / 1000
 # nvPM (kg/kg) with system loss corrected (EEDB)
 EI_NVPM_MASS = np.array([37.7,31.4,0.4,2.7]) / 1e6
 EI_NVPM_MASS_SL = np.array([44.9,38.7,0.9,6.0]) / 1e6
-EI_NVPM_MASS_max = 37.7 / 1e6
+EI_NVPM_MASS_MAX = 37.7 / 1e6
 
 # nvPM (#/kg) with system loss corrected (EEDB)
 EI_NVPM_NUM = np.array([3.12e14,4.01e14,4.07e13,3.25e14])
 EI_NVPM_NUM_SL = np.array([8.72e14,1.38e15,4.30e14,4.51e15])
-EI_NVPM_NUM_max = 4.25e14
+EI_NVPM_NUM_MAX = 4.25e14
+
+# B/P Ratio (EEDB)
+BPR = 11.6
 
 # # # ROUTE # # #
 # London Heathrow --> Boston Logan

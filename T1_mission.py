@@ -22,8 +22,8 @@ def calc_LTO(ei_vec, fuel_flow_vec):
     duration = np.array([0.7,2.2,4,26]) * 60 # sec
 
     # Outputs
-    fuel_burn = np.sum(duration * 2 * fuel_flow_vec * INST) # kg
-    emission = np.sum(duration * 2 * fuel_flow_vec * ei_vec * INST) # kg
+    fuel_burn = np.sum(duration * 2 * fuel_flow_vec) # kg
+    emission = np.sum(duration * 2 * fuel_flow_vec * ei_vec) # kg
 
     return fuel_burn, emission
 
@@ -52,15 +52,19 @@ def cruise_mission(origin, destination, mach):
 
 
 # Returns total fuel burn (kg) required to cruise between locations.
-def cruise_fuel(L_over_D, distance, mass_final):
+def cruise_fuel(L_over_D, distance, mass_final, lto_fuel):
     # Constants
     g = 9.81 # Graviational field strength (m/s^2)
     lhv = 43.2e6 # Lower heating value (Jet A-1) (J/kg)
     eff = 0.3 # Engine efficiency (estimate)
+    res_frac = 0.06 # Assume reserve fuel fraction: 5% reserve + 1% trapped fuel (Raymer, Aircraft Design: A Conceptual Approach)
 
     # Breguet range equation
     C = g / L_over_D / lhv / eff
-    fuel_burn = mass_final * (np.exp(C * distance) - 1)
+    exp_factor = np.exp(C * distance) - 1
+
+    # Cruise burn (analytical solution to exponential reserve fuel problem)
+    fuel_burn = ((mass_final + res_frac * lto_fuel) * exp_factor) / (1 - res_frac * exp_factor)
 
     return fuel_burn
 

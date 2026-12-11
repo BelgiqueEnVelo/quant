@@ -4,9 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="MEEM + MEEM2">
+    <list default="true" id="a97e932b-fa43-4c22-9a2f-9213ae440283" name="Changes" comment="fixed MEEM and MEEM2">
+      <change afterPath="$PROJECT_DIR$/Results_Advanced/Fuelburn.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Results_Advanced/Ozone.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Results_Advanced/PM.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Results_Advanced/numerical.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Results_Basic/Fuelburn.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Results_Basic/numerical.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/high_bypass_turbofan.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sls_cache.npz" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/T1_advanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/T1_advanced.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/T1_mission.py" beforeDir="false" afterPath="$PROJECT_DIR$/T1_mission.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/T2_atmos.py" beforeDir="false" afterPath="$PROJECT_DIR$/T2_atmos.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TEST_sfc_o3_map.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/calculate_impact.py" beforeDir="false" afterPath="$PROJECT_DIR$/calculate_impact.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fuel_burn_density.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sfc_o3_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/Results_Basic/Ozone.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sfc_pm_change.png" beforeDir="false" afterPath="$PROJECT_DIR$/Results_Basic/PM.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,8 +66,10 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Python.T1_advanced.executor": "Run",
     "Python.T3_mission.executor": "Run",
     "Python.T4_impact.executor": "Run",
+    "Python.TEST.executor": "Run",
     "Python.TEST_sfc_o3_map.executor": "Run",
     "Python.calculate_impact.executor": "Run",
     "Python.main.executor": "Run",
@@ -59,9 +78,14 @@
     "Python.test.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+    "settings.editor.selected.configurable": "preferences.editor"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Users\micha\PycharmProjects\quant" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <module name="quant" />
@@ -237,7 +261,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796835102719</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="fixed MEEM and MEEM2">
+      <option name="closed" value="true" />
+      <created>1796835786274</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1796835786274</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -254,6 +286,7 @@
     <MESSAGE value="use teoh et al. (2020) for contrail climate impact" />
     <MESSAGE value="change tutorial names" />
     <MESSAGE value="MEEM + MEEM2" />
-    <option name="LAST_COMMIT_MESSAGE" value="MEEM + MEEM2" />
+    <MESSAGE value="fixed MEEM and MEEM2" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed MEEM and MEEM2" />
   </component>
 </project>
